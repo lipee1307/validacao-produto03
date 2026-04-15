@@ -1,8 +1,8 @@
 public class Produto {
-    int id;
-    String nome;
-    double preco;
-    String validade;
+    private int id;
+    private String nome;
+    private double preco;
+    private String validade;
 
     // Construtor padrão
     public Produto() {
@@ -18,6 +18,23 @@ public class Produto {
         this.nome = nome;
         this.preco = preco;
         this.validade = validade;
+    }
+
+    // Getters
+    public int getId() {
+        return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public String getValidade() {
+        return validade;
     }
 
     // Método específico 1
