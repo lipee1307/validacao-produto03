@@ -10,8 +10,16 @@ public class Main {
 
         do {
             System.out.println("\n1-Cadastrar  2-Listar  3-Buscar  4-Remover  0-Sair");
-            op = sc.nextInt();
-            sc.nextLine();
+
+            try {
+                op = sc.nextInt();
+                sc.nextLine();
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida. Digite um número.");
+                sc.nextLine();
+                op = -1;
+                continue;
+            }
 
             if (op == 1) cadastrar();
             else if (op == 2) listar();
@@ -32,20 +40,27 @@ public class Main {
             return;
         }
 
+        double preco;
         System.out.print("Preço: ");
-        double preco = sc.nextDouble();
-        sc.nextLine();
+        try {
+            preco = sc.nextDouble();
+            sc.nextLine();
+        } catch (InputMismatchException e) {
+            System.out.println("Preço inválido. Digite um número.");
+            sc.nextLine();
+            return;
+        }
 
         if (!Validacao.precoValido(preco)) {
             System.out.println("Preço inválido");
             return;
         }
 
-        System.out.print("Validade: ");
+        System.out.print("Validade (dd/MM/yyyy): ");
         String val = sc.nextLine();
 
         if (!Validacao.dataValida(val)) {
-            System.out.println("Data inválida");
+            System.out.println("Data inválida. Use o formato dd/MM/yyyy.");
             return;
         }
 
@@ -68,10 +83,17 @@ public class Main {
 
     static void buscar() {
         System.out.print("ID: ");
-        int busca = sc.nextInt();
+        int busca;
+        try {
+            busca = sc.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("ID inválido. Digite um número.");
+            sc.nextLine();
+            return;
+        }
 
         for (Produto p : lista) {
-            if (p.id == busca) {
+            if (p.getId() == busca) {
                 System.out.println(p);
                 return;
             }
@@ -82,11 +104,20 @@ public class Main {
 
     static void remover() {
         System.out.print("ID: ");
-        int busca = sc.nextInt();
+        int busca;
+        try {
+            busca = sc.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("ID inválido. Digite um número.");
+            sc.nextLine();
+            return;
+        }
 
-        for (Produto p : lista) {
-            if (p.id == busca) {
-                lista.remove(p);
+        Iterator<Produto> it = lista.iterator();
+        while (it.hasNext()) {
+            Produto p = it.next();
+            if (p.getId() == busca) {
+                it.remove();
                 System.out.println("Removido");
                 return;
             }
