@@ -1,8 +1,8 @@
 public class Produto {
-    int id;
-    String nome;
-    double preco;
-    String validade;
+    private int id;
+    private String nome;
+    private double preco;
+    private String validade;
 
     // Construtor padrão
     public Produto() {
@@ -20,8 +20,43 @@ public class Produto {
         this.validade = validade;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public String getValidade() {
+        return validade;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setPreco(double preco) {
+        this.preco = preco;
+    }
+
+    public void setValidade(String validade) {
+        this.validade = validade;
+    }
+
     // Método específico 1
     public double desconto(double p) {
+        if (!Validacao.descontoValido(p)) {
+            throw new IllegalArgumentException("Percentual deve estar entre 0 e 100");
+        }
         return preco - (preco * p / 100);
     }
 
